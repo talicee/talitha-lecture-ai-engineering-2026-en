@@ -8,9 +8,11 @@ from pathlib import Path
 
 # Default model. Set the AIE_MODEL environment variable to switch models.
 #   Example: export AIE_MODEL=gemini-3.5-flash
-DEFAULT_MODEL = "gemini-3.5-flash-lite"
+DEFAULT_MODEL = "gemini-3.5-flash-lite" #"gemini-2.5-flash" "gemini-3.8-flash" "gemini-3.5-flash-lite"
 MODEL = os.getenv("AIE_MODEL", DEFAULT_MODEL)
 
+DEFAULT_TEMPERATURE = 0.9
+TEMPERATURE = float(os.getenv("AIE_TEMPERATURE", DEFAULT_TEMPERATURE))
 
 # Lecture 05: search with one page per chunk. Build the index with scripts/build_rag_index.py.
 ROOT = Path(__file__).resolve().parent.parent
